@@ -14,8 +14,8 @@ public class Logger{
     //Also contains the CLI here
 
 
-    public void addLog(String mediaType, String contentName){
-        Log log = new Log(mediaType, contentName);
+    public void addLog(String contentName, int charactersRead){
+        Log log = new Log(contentName, charactersRead);
         logs.add(log);
         System.out.println(log);
     }
@@ -82,11 +82,11 @@ public class Logger{
 
                 if (selection == 1){
                     scanner.nextLine();
-                    System.out.println("Enter a media format");
-                    String mediaType = scanner.nextLine();
                     System.out.println("Enter the content name");
                     String contentName = scanner.nextLine();
-                    addLog(mediaType, contentName);
+                    System.out.println("Enter how many characters you read");
+                    int charactersRead = scanner.nextInt();
+                    addLog(contentName, charactersRead);
                     continue;
                 } else if (selection == 2){
                     deleteLogs(logs);
